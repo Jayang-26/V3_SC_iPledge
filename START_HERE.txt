@@ -1,0 +1,61 @@
+UCCM SIGHTCONNECT - INTERACTIVE EXPERIENCE (v4, section hubs + Q&A games)
+=========================================================================
+
+FLOW (each module opens on a section screen laid out like Home, with an Explore button per box)
+
+01 iPledge (2)      Boxes: Understand iPledge | Receive iPledge Certificate (opens healthconnecttech.org/ipledge)
+                    What is iPledge (4 points, facts, awareness video) -> Myth-or-fact quiz
+02 Eye Banking (8)  Boxes: Collection | Processing | Evaluation | Quiz
+                    Donor notification & team -> Family consent -> Documents & recovery
+                    -> Processing + preservation-medium game -> Evaluation (5 checks + tissue profile)
+                    -> "Which surgery fits?" tissue game -> Inventory summary -> Quiz
+03 Distribution (6) Boxes: Request | Match | Transfer | Transplant
+                    Surgeon request form -> Available tissues (match / review / not met)
+                    -> Compare + eye-bank acceptance (or decline) -> Dispatch, transit & handover receipt (touch the signature box)
+                    -> Transplant steps + video + utilisation report -> Quiz
+04 Sarathi (8)      Boxes: Onboarding | SightConnect & Chatbot | Continuous Monitoring | Local Doctor Network
+                    (Continuous Monitoring opens 2 boxes: Continuous Monitoring | History)
+                    Components -> Onboarding + Care Package (guides, PDFs, follow-up schedule, ID card)
+                    -> Chatbot (Pixel 7a frame) -> Local doctor prescription, saved & shared with surgeon
+                    -> Monitoring A-E (reminders, check-in, SOS, doctor referral, risk alert)
+                    -> Patient history -> Quiz -> Feedback + summary
+
+Footer on every screen: Back · Home · Restart · Continue. Header pills jump between stages.
+The kiosk returns to Home after 2.5 minutes without a touch (not while a video is playing).
+
+LAUNCH
+- Double-click run_windows.bat   (or: py -m http.server 8000, then open http://localhost:8000)
+- For the booth: start Chrome in kiosk mode:  chrome --kiosk http://localhost:8000
+- GitHub Pages works too, but keep the local version as a fallback for venue Wi-Fi.
+
+VIDEOS  (folder: videos/ - names are CASE-SENSITIVE on GitHub Pages)
+  Included (cut from "Meena's Story v3"):
+    meenas-story.mp4                      full 78 s film (Home screen button)
+    distribution-match-transfer.mp4       match + transfer
+    distribution-transplant.mp4           transplant
+    sarathi-local-doctor-onboarding.mp4   local doctor + onboarding
+    sarathi-follow-up.mp4                 week-4 follow-up + end card
+  To add (a "Video coming soon" card shows until the file exists):
+    ipledge-awareness.mp4                 Nikhilesh's awareness video
+    eyebank-collection.mp4                collection video
+    eyebank-processing-evaluation.mp4     processing & evaluation video
+    sarathi-chatbot.mp4                   chatbot screen recording (portrait, Pixel 7a 1080x2400)
+
+PDFs  (folder: docs/ - shown in the side viewer; placeholder until added)
+    sarathi-post-op-care-guide.pdf, sarathi-surgery-types.pdf,
+    sarathi-eye-drops-medicines.pdf, sarathi-patient-summary.pdf
+
+IMAGES  (folder: assets/ - all optional)
+    uccm-logo.jpg (or uccm-logo.jfif), healthconnect-logo.png, sarathi-id-card.jpg
+
+EDITING CONTENT
+    js/data.js            videos, PDFs, preservation media, evaluation stages, tissue game, inventory
+    js/mod-*.js           screen text and quiz questions for each module
+    Visitor feedback tallies are kept in the browser (localStorage keys uccm_fb, uccm_fb_other).
+
+VALIDATION BEFORE PUBLIC USE
+All names, times and clinical values are synthetic/illustrative. Get sign-off on: consent form &
+document list (collection team), media/temperatures/expiry (RIEB processing), evaluation steps and
+tissue profiles (Aveneeth), request form & matching rules (cornea surgeons / LVPEI), transfer and
+utilisation documents (distribution), Sarathi features, prescription and escalation pathways.
+The certificate is an awareness/participation certificate, not an official pledge registration.
